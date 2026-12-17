@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cardio Maison">
-<title>Cardio Maison — Ventre & Haut du corps</title>
+<title>Cardio Maison — Ventre, haut & bas du corps</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -50,6 +50,55 @@
   .seg button{flex:1;padding:11px 6px;border-radius:12px;font-weight:600;font-size:14px;color:var(--muted);transition:.18s;}
   .seg button.on{background:var(--surface2);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.25);}
   .seg .focus.on{color:var(--effort);}
+
+  /* Briques d'objectif (cumulables) */
+  .bricks{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .brick{position:relative;display:flex;align-items:center;gap:10px;text-align:left;background:var(--surface);
+    border:1px solid var(--line);border-radius:16px;padding:12px;transition:.18s;}
+  .brick .bi{width:36px;height:36px;border-radius:11px;background:var(--surface2);display:grid;place-items:center;flex-shrink:0;color:var(--muted);transition:.18s;}
+  .brick .bi svg{width:22px;height:22px;}
+  .brick .bt{display:flex;flex-direction:column;gap:1px;min-width:0;}
+  .brick b{font-size:14px;}
+  .brick small{font-size:11px;color:var(--muted);}
+  .brick .ck{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);
+    display:grid;place-items:center;transition:.18s;}
+  .brick .ck svg{width:11px;height:11px;opacity:0;color:#fff;}
+  .brick.on{border-color:var(--effort);background:linear-gradient(160deg,#2a1a16,#1f1f2c);}
+  .brick.on .bi{background:var(--effort);color:#fff;}
+  .brick.on .ck{background:var(--effort);border-color:var(--effort);}
+  .brick.on .ck svg{opacity:1;}
+  .brick:active{transform:scale(.98);}
+  .bricks-hint{font-size:12px;color:var(--faint);margin:8px 4px 0;}
+
+  /* Conseils */
+  .tip{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
+    border-left:3px solid var(--amber);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.4;color:var(--muted);text-align:left;}
+  .tip .ti{font-size:16px;line-height:1.2;flex-shrink:0;}
+  .tip b{color:var(--text);font-weight:600;}
+  .home-tip{margin-top:12px;width:100%;}
+  .home-tip .more{margin-left:auto;color:var(--faint);font-size:11px;white-space:nowrap;align-self:center;}
+  .rn-tip{max-width:340px;margin:12px auto 0;}
+  .rn-tip.slim{background:transparent;border:none;border-left:3px solid var(--amber);border-radius:0;padding:4px 10px;margin-top:8px;}
+  .done-tip{margin:0 0 16px;}
+
+  /* Changement de côté */
+  .side-badge{display:inline-flex;align-items:center;gap:6px;margin:6px auto 0;padding:5px 12px;border-radius:20px;
+    background:var(--surface2);border:1px solid var(--line);font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text);}
+  .side-badge i{display:flex;gap:3px;} .side-badge i span{width:7px;height:7px;border-radius:50%;background:var(--line);}
+  .side-badge i span.on{background:var(--effort);}
+  .side-wrap{text-align:center;}
+  .rn-body>*{flex-shrink:0;}
+  .switch-flash{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:3;opacity:0;}
+  .switch-flash div{font-family:'Barlow Condensed';font-weight:800;font-size:40px;text-transform:uppercase;color:#fff;
+    background:rgba(255,90,60,.92);padding:14px 26px;border-radius:20px;box-shadow:0 14px 40px rgba(255,90,60,.45);text-align:center;line-height:1;}
+  .switch-flash div small{display:block;font-family:'Inter';font-size:13px;font-weight:600;text-transform:none;margin-top:6px;opacity:.9;}
+  .switch-flash.show{animation:flash 1.6s ease forwards;}
+  @keyframes flash{0%{opacity:0;transform:scale(.9);}12%{opacity:1;transform:scale(1);}75%{opacity:1;}100%{opacity:0;}}
+
+  /* Animation : halo derrière le mannequin */
+  .ex-svg{position:relative;}
+  .ex-svg::before{content:"";position:absolute;left:50%;top:52%;width:70%;aspect-ratio:2/1;transform:translate(-50%,-50%);
+    background:radial-gradient(closest-side,currentColor,transparent);opacity:.09;filter:blur(8px);pointer-events:none;}
 
   .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
   .chip{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 4px;text-align:center;transition:.18s;}
@@ -232,18 +281,32 @@
   <div class="top">
     <div class="brand">
       <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M4 9v6M20 9v6M6.5 12h11"/></svg></div>
-      <div><h1>Cardio Maison</h1><p>Ventre &amp; haut du corps — sans matériel</p></div>
+      <div><h1>Cardio Maison</h1><p>Ventre, haut &amp; bas du corps — sans matériel</p></div>
     </div>
   </div>
 
   <!-- ===== VIEW: SÉANCE ===== -->
   <section id="viewTrain" class="view on">
-    <div class="eyebrow">Objectif</div>
-    <div class="seg" id="focusSeg">
-      <button class="focus on" data-focus="ventre">Ventre</button>
-      <button class="focus" data-focus="haut">Haut du corps</button>
-      <button class="focus" data-focus="complet">Complet</button>
+    <div class="eyebrow">Objectifs — cumulables</div>
+    <div class="bricks" id="bricks">
+      <button class="brick on" data-b="ventre" aria-pressed="true">
+        <span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="4"/><path d="M12 6v12M7.5 10h9M7.5 14h9"/></svg></span>
+        <span class="bt"><b>Ventre</b><small>Abdos &amp; gainage</small></span><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+      </button>
+      <button class="brick" data-b="haut" aria-pressed="false">
+        <span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15c0-4 2-6 4-6h8c2 0 4 2 4 6"/><path d="M8 9V6a4 4 0 018 0v3"/><path d="M9 15v5M15 15v5"/></svg></span>
+        <span class="bt"><b>Haut du corps</b><small>Pecs, bras, épaules</small></span><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+      </button>
+      <button class="brick" data-b="bas" aria-pressed="false">
+        <span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l1 7-2 5 1 6h-3l-1-6-1 6H8l1-6-2-5z"/></svg></span>
+        <span class="bt"><b>Bas du corps</b><small>Fessiers &amp; jambes</small></span><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+      </button>
+      <button class="brick" data-b="complet" aria-pressed="false">
+        <span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M5 9l7 1 7-1M12 10v5l-4 6M12 15l4 6"/></svg></span>
+        <span class="bt"><b>Complet</b><small>Tout + cardio</small></span><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+      </button>
     </div>
+    <div class="bricks-hint" id="bricksHint"></div>
 
     <div class="eyebrow">Durée disponible</div>
     <div class="chips" id="durChips">
@@ -274,6 +337,8 @@
       </div>
       <div class="pv-list" id="pvList"></div>
     </div>
+
+    <button class="tip home-tip" id="homeTip"><span class="ti">💡</span><span id="homeTipTxt"></span><span class="more">Autre&nbsp;›</span></button>
 
     <button class="start" id="startBtn">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
@@ -323,6 +388,7 @@
 
 <!-- ===== WORKOUT RUNNER ===== -->
 <div class="runner" id="runner">
+  <div class="switch-flash" id="rnFlash"></div>
   <div id="rnActive">
     <div class="rn-top">
       <div class="phase" id="rnPhase">Effort</div>
@@ -341,9 +407,11 @@
       </div>
     </div>
     <div class="ex-name" id="rnName">—</div>
+    <div class="side-wrap" id="rnSide"></div>
     <div class="ex-cue" id="rnCue"></div>
     <div class="ex-svg" id="rnSvg"></div>
     <div class="ex-steps" id="rnSteps"></div>
+    <div id="rnTip"></div>
     <div class="next-up" id="rnNext"></div>
     </div>
     <div class="rn-controls">
@@ -361,6 +429,7 @@
       <div class="s"><div class="v num" id="doneEx">0</div><div class="l">Exercices</div></div>
       <div class="s"><div class="v num" id="doneStreak">0</div><div class="l">Jours 🔥</div></div>
     </div>
+    <div class="tip done-tip" id="doneTip"></div>
     <button class="start" id="doneBtn" style="margin-top:8px">Voir mon suivi</button>
     <button class="rn-quit" id="doneClose" style="margin:16px auto 0;display:block">Retour</button>
   </div>
@@ -541,80 +610,196 @@ const DIAG={
     `<path ${G} d="M112 92 L120 118"/>`+
     `<path ${G} d="M74 74 L52 116"/>`+
     `<path ${H} d="M40 104 L56 104 M50 98 L60 104 L50 110"/>`+ground),
+  // --- bas du corps ---
+  squat:wrap(head(92,40)+
+    `<path ${G} d="M94 49 L104 78"/>`+
+    `<path ${G} d="M98 58 L132 60"/>`+
+    `<path ${G} d="M104 78 L76 82 L84 114"/>`+
+    `<path ${H} d="M58 56 L58 80 M52 72 L58 82 L64 72"/>`+ground),
+  reverseLunge:wrap(head(100,30)+
+    `<path ${G} d="M100 39 L100 72"/>`+
+    `<path ${G} d="M100 72 L124 88 L124 116"/>`+
+    `<path ${G} d="M100 72 L82 100 L58 112"/>`+
+    `<path ${G} d="M100 50 L96 72"/>`+
+    `<path ${H} d="M52 92 L40 92 M46 86 L38 92 L46 98"/>`+ground),
+  sumoSquat:wrap(head(100,34)+
+    `<path ${G} d="M100 43 L100 76"/>`+
+    `<path ${G} d="M100 54 L88 62 L100 66"/><path ${G} d="M100 54 L112 62 L100 66"/>`+
+    `<path ${G} d="M100 76 L66 86 L60 116"/><path ${G} d="M100 76 L134 86 L140 116"/>`+
+    `<path ${H} d="M164 60 L164 84 M158 76 L164 86 L170 76"/>`+ground),
+  gluteBridge:wrap(head(40,104)+
+    `<path ${G} d="M50 108 L100 86"/>`+
+    `<path ${G} d="M100 86 L132 78 L134 116"/>`+
+    `<path ${G} d="M56 112 L88 114"/>`+
+    `<path ${H} d="M100 70 L100 52 M94 60 L100 50 L106 60"/>`+ground),
+  singleLegBridge:wrap(head(40,104)+
+    `<path ${G} d="M50 108 L100 86"/>`+
+    `<path ${G} d="M100 86 L132 78 L134 116"/>`+
+    `<path ${G} d="M100 86 L158 62"/>`+
+    `<path ${G} d="M56 112 L88 114"/>`+
+    `<path ${H} d="M100 70 L100 52 M94 60 L100 50 L106 60"/>`+ground),
+  wallSit:wrap(
+    `<rect x="52" y="18" width="10" height="100" rx="2" fill="currentColor" fill-opacity="0.25"/>`+
+    head(76,34)+
+    `<path ${G} d="M72 43 L72 80"/>`+
+    `<path ${G} d="M72 80 L112 80 L112 116"/>`+
+    `<path ${G} d="M72 54 L96 66"/>`+ground),
+  calfRaises:wrap(head(100,22)+
+    `<path ${G} d="M100 31 L100 72"/>`+
+    `<path ${G} d="M100 42 L88 70"/><path ${G} d="M100 42 L112 70"/>`+
+    `<path ${G} d="M100 72 L94 108 L98 116"/><path ${G} d="M100 72 L106 108 L110 116"/>`+
+    `<path ${H} d="M136 100 L136 80 M130 88 L136 78 L142 88"/>`+ground),
+  sideLunge:wrap(head(78,40)+
+    `<path ${G} d="M80 49 L92 80"/>`+
+    `<path ${G} d="M84 60 L104 66"/>`+
+    `<path ${G} d="M92 80 L62 92 L58 116"/>`+
+    `<path ${G} d="M92 80 L150 116"/>`+
+    `<path ${H} d="M40 70 L28 70 M34 64 L26 70 L34 76"/>`+ground),
+  donkeyKick:wrap(head(150,62)+
+    `<path ${G} d="M142 68 L92 74"/>`+
+    `<path ${G} d="M138 70 L140 116"/>`+
+    `<path ${G} d="M92 74 L96 104 L66 112"/>`+
+    `<path ${G} d="M92 74 L64 64 L60 32"/>`+
+    `<path ${H} d="M48 44 L48 24 M42 32 L48 22 L54 32"/>`+ground),
 };
 
 /* ============ EXERCISE POOL ============ */
 const EX={
-  jumpingJacks:{n:"Jumping Jacks",cat:"cardio",cue:"Saute bras et jambes écartés",s:["Debout, bras le long du corps","Saute en écartant jambes et bras au-dessus de la tête","Reviens en sautant, garde le rythme"]},
-  highKnees:{n:"Montées de genoux",cat:"cardio",cue:"Genoux hauts, rythme rapide",s:["Cours sur place","Monte les genoux à hauteur des hanches","Bras qui accompagnent, cadence rapide"]},
-  buttKicks:{n:"Talons-fesses",cat:"cardio",cue:"Ramène les talons vers les fesses",s:["Cours sur place","Ramène les talons toucher les fesses","Reste sur l'avant des pieds"]},
-  mountainClimbers:{n:"Mountain Climbers",cat:"cardio",cue:"Gainé, genoux rapides",s:["Position de planche sur les mains","Ramène un genou vers la poitrine","Alterne vite, bassin bas et gainé"]},
-  burpees:{n:"Burpees",cat:"cardio",cue:"Pompe puis saut vertical",s:["Debout, descends les mains au sol","Saute les pieds en arrière (planche)","Reviens en squat puis saute vers le haut"]},
-  crunch:{n:"Crunchs",cat:"core",cue:"Décolle les épaules, souffle",s:["Allongé, genoux pliés, mains aux tempes","Décolle les épaules en soufflant","Redescends lentement sans poser la tête"]},
-  legRaises:{n:"Relevé de jambes",cat:"core",cue:"Jambes tendues, dos plaqué",s:["Allongé, jambes tendues","Monte les jambes vers le plafond","Descends lentement sans creuser le dos"]},
-  plank:{n:"Planche",cat:"core",cue:"Corps aligné, abdos serrés",s:["Sur les avant-bras, corps aligné","Serre abdos et fessiers","Tiens sans creuser ni lever les fesses"]},
-  sidePlank:{n:"Gainage latéral",cat:"core",cue:"30 s de chaque côté",s:["Sur un avant-bras, corps de profil","Décolle le bassin, corps aligné","30 s puis change de côté"]},
-  bicycle:{n:"Bicyclette",cat:"core",cue:"Coude vers genou opposé",s:["Allongé, mains aux tempes","Amène un coude vers le genou opposé","Alterne en pédalant, jambe tendue au loin"]},
-  russianTwist:{n:"Russian Twists",cat:"core",cue:"Rotations contrôlées",s:["Assis, buste incliné en arrière","Mains jointes devant la poitrine","Tourne le buste de gauche à droite"]},
-  pushUp:{n:"Pompes",cat:"upper",cue:"Coudes ~45°, corps gainé",s:["Mains largeur d'épaules, corps gainé","Descends, coudes à ~45°","Pousse pour remonter"]},
-  inclinePush:{n:"Pompes inclinées",cat:"upper",cue:"Mains surélevées (plus facile)",s:["Mains sur une surface surélevée","Descends la poitrine vers l'appui","Pousse pour remonter"]},
-  diamondPush:{n:"Pompes diamant",cat:"upper",cue:"Mains jointes, triceps",s:["Mains jointes en losange sous la poitrine","Descends coudes près du corps","Pousse — cible les triceps"]},
-  dips:{n:"Dips sur chaise",cat:"upper",cue:"Coudes à 90°",s:["Mains sur une chaise, dos vers elle","Descends en pliant les coudes à 90°","Pousse pour remonter"]},
-  pikePush:{n:"Pompes piquées",cat:"upper",cue:"Bassin haut, épaules",s:["En V renversé, bassin bien haut","Descends la tête vers le sol","Pousse — cible les épaules"]},
-  superman:{n:"Superman",cat:"upper",cue:"Décolle bras et jambes",s:["Allongé sur le ventre, bras devant","Décolle bras et jambes ensemble","Tiens 1-2 s puis redescends"]},
-  plankUpDown:{n:"Planche montée-descente",cat:"upper",cue:"Avant-bras ↔ mains",s:["Départ en planche sur les avant-bras","Passe sur les mains une par une","Reviens sur les avant-bras, alterne"]},
-  armCircles:{n:"Cercles de bras",cat:"upper",cue:"Petits cercles, bras tendus",s:["Debout, bras tendus en croix","Petits cercles vers l'avant","Puis vers l'arrière"]},
-  squatJumps:{n:"Squats sautés",cat:"cardio",cue:"Squat puis saut",s:["Descends en squat, cuisses parallèles","Pousse fort et saute","Réceptionne genoux souples, enchaîne"]},
-  skater:{n:"Pas du patineur",cat:"cardio",cue:"Bonds latéraux",s:["Bondis latéralement sur une jambe","Passe l'autre jambe croisée derrière","Alterne côté à côté, comme un patineur"]},
-  crossJacks:{n:"Cross Jacks",cat:"cardio",cue:"Bras et jambes croisés",s:["Saute en croisant les bras devant","Croise aussi les jambes","Alterne le croisement à chaque saut"]},
-  plankJacks:{n:"Planche sautée",cat:"cardio",cue:"Écarte/resserre les pieds",s:["Position de planche sur les mains","Saute pour écarter les pieds","Ressaute pour les resserrer, gainé"]},
-  reverseCrunch:{n:"Crunch inversé",cat:"core",cue:"Genoux vers la poitrine",s:["Allongé, genoux ramenés vers la poitrine","Décolle le bassin vers le haut","Redescends lentement, contrôlé"]},
-  flutterKicks:{n:"Battements de jambes",cat:"core",cue:"Petits battements",s:["Allongé, jambes tendues décollées","Petits battements verticaux alternés","Bas du dos plaqué au sol"]},
-  toeTouches:{n:"Touche-orteils",cat:"core",cue:"Mains vers les pieds",s:["Allongé, jambes tendues vers le plafond","Monte les mains toucher les orteils","Redescends les épaules, souffle"]},
-  hollowHold:{n:"Position creuse",cat:"core",cue:"Corps en banane, dos plaqué",s:["Allongé, bras tendus derrière la tête","Décolle épaules et jambes","Dos plaqué, corps en banane, tiens"]},
-  widePush:{n:"Pompes larges",cat:"upper",cue:"Mains larges, pectoraux",s:["Mains plus larges que les épaules","Descends la poitrine","Pousse — cible les pectoraux"]},
-  shoulderTaps:{n:"Touches d'épaules",cat:"upper",cue:"Touche l'épaule opposée",s:["Position de planche sur les mains","Touche l'épaule opposée avec une main","Alterne sans balancer le bassin"]},
-  inchworm:{n:"La chenille",cat:"upper",cue:"Marche des mains",s:["Debout, penche-toi, mains au sol","Avance les mains jusqu'en planche","Ramène les pieds vers les mains, répète"]},
+  jumpingJacks:{n:"Jumping Jacks",cat:"cardio",cue:"Saute bras et jambes écartés",s:["Debout, bras le long du corps","Saute en écartant jambes et bras au-dessus de la tête","Reviens en sautant, garde le rythme"],tip:"Atterris sur l'avant du pied, genoux souples : moins de chocs pour les articulations."},
+  highKnees:{n:"Montées de genoux",cat:"cardio",cue:"Genoux hauts, rythme rapide",s:["Cours sur place","Monte les genoux à hauteur des hanches","Bras qui accompagnent, cadence rapide"],tip:"Buste droit, ne te penche pas en arrière : ce sont les abdos qui montent les genoux."},
+  buttKicks:{n:"Talons-fesses",cat:"cardio",cue:"Ramène les talons vers les fesses",s:["Cours sur place","Ramène les talons toucher les fesses","Reste sur l'avant des pieds"],tip:"Genoux pointés vers le sol, pas vers l'avant : c'est l'arrière de la cuisse qui travaille."},
+  mountainClimbers:{n:"Mountain Climbers",cat:"cardio",cue:"Gainé, genoux rapides",s:["Position de planche sur les mains","Ramène un genou vers la poitrine","Alterne vite, bassin bas et gainé"],tip:"Mains sous les épaules et bassin aligné : si les fesses montent, ralentis un peu."},
+  burpees:{n:"Burpees",cat:"cardio",cue:"Pompe puis saut vertical",s:["Debout, descends les mains au sol","Saute les pieds en arrière (planche)","Reviens en squat puis saute vers le haut"],tip:"Trop dur ? Recule les pieds un par un au lieu de sauter, et saute moins haut."},
+  crunch:{n:"Crunchs",cat:"core",cue:"Décolle les épaules, souffle",s:["Allongé, genoux pliés, mains aux tempes","Décolle les épaules en soufflant","Redescends lentement sans poser la tête"],tip:"Ne tire pas sur la nuque : regarde le plafond, comme si tu tenais une orange sous le menton."},
+  legRaises:{n:"Relevé de jambes",cat:"core",cue:"Jambes tendues, dos plaqué",s:["Allongé, jambes tendues","Monte les jambes vers le plafond","Descends lentement sans creuser le dos"],tip:"Si le bas du dos se décolle, plie un peu les genoux ou ne descends pas aussi bas."},
+  plank:{n:"Planche",cat:"core",cue:"Corps aligné, abdos serrés",s:["Sur les avant-bras, corps aligné","Serre abdos et fessiers","Tiens sans creuser ni lever les fesses"],tip:"Respire calmement et pousse le sol avec les avant-bras. Trop dur : genoux au sol."},
+  sidePlank:{n:"Gainage latéral",cat:"core",sides:["Côté droit","Côté gauche"],cue:"Les deux côtés : change à mi-temps",s:["Sur un avant-bras, coude sous l'épaule","Décolle le bassin, corps aligné tête-pieds","Au bip, change de côté sans traîner"],tip:"Pousse le bassin vers le plafond. Plus facile : genou du dessous posé au sol."},
+  bicycle:{n:"Bicyclette",cat:"core",cue:"Coude vers genou opposé",s:["Allongé, mains aux tempes","Amène un coude vers le genou opposé","Alterne en pédalant, jambe tendue au loin"],tip:"Lentement c'est plus efficace : tourne l'épaule vers le genou, pas juste le coude."},
+  russianTwist:{n:"Russian Twists",cat:"core",cue:"Rotations contrôlées",s:["Assis, buste incliné en arrière","Mains jointes devant la poitrine","Tourne le buste de gauche à droite"],tip:"Dos long, ne t'arrondis pas. Pieds au sol si l'équilibre est difficile."},
+  pushUp:{n:"Pompes",cat:"upper",cue:"Coudes ~45°, corps gainé",s:["Mains largeur d'épaules, corps gainé","Descends, coudes à ~45°","Pousse pour remonter"],tip:"Mieux vaut des pompes sur les genoux bien faites que des pompes complètes bâclées."},
+  inclinePush:{n:"Pompes inclinées",cat:"upper",cue:"Mains surélevées (plus facile)",s:["Mains sur une surface surélevée","Descends la poitrine vers l'appui","Pousse pour remonter"],tip:"Plus l'appui est haut, plus c'est facile. Utilise un meuble stable, jamais une chaise qui glisse."},
+  diamondPush:{n:"Pompes diamant",cat:"upper",cue:"Mains jointes, triceps",s:["Mains jointes en losange sous la poitrine","Descends coudes près du corps","Pousse — cible les triceps"],tip:"Exercice exigeant : fais-le sur les genoux si tu perds l'alignement du corps."},
+  dips:{n:"Dips sur chaise",cat:"upper",cue:"Coudes à 90°",s:["Mains sur une chaise, dos vers elle","Descends en pliant les coudes à 90°","Pousse pour remonter"],tip:"Garde le dos près de la chaise et les épaules basses, loin des oreilles."},
+  pikePush:{n:"Pompes piquées",cat:"upper",cue:"Bassin haut, épaules",s:["En V renversé, bassin bien haut","Descends la tête vers le sol","Pousse — cible les épaules"],tip:"La tête descend devant les mains, pas entre elles : tu formes un triangle."},
+  superman:{n:"Superman",cat:"upper",cue:"Décolle bras et jambes",s:["Allongé sur le ventre, bras devant","Décolle bras et jambes ensemble","Tiens 1-2 s puis redescends"],tip:"Regarde le sol pour garder la nuque dans l'axe, et serre les fessiers."},
+  plankUpDown:{n:"Planche montée-descente",cat:"upper",cue:"Avant-bras ↔ mains",s:["Départ en planche sur les avant-bras","Passe sur les mains une par une","Reviens sur les avant-bras, alterne"],tip:"Écarte un peu les pieds pour limiter le balancement du bassin."},
+  armCircles:{n:"Cercles de bras",cat:"upper",cue:"Petits cercles, bras tendus",s:["Debout, bras tendus en croix","Petits cercles vers l'avant","Puis vers l'arrière"],tip:"Bon échauffement des épaules : commence petit et agrandis les cercles progressivement."},
+  squatJumps:{n:"Squats sautés",cat:"cardio",cue:"Squat puis saut",s:["Descends en squat, cuisses parallèles","Pousse fort et saute","Réceptionne genoux souples, enchaîne"],tip:"Réception silencieuse : si tu fais du bruit en retombant, amortis davantage."},
+  skater:{n:"Pas du patineur",cat:"cardio",cue:"Bonds latéraux",s:["Bondis latéralement sur une jambe","Passe l'autre jambe croisée derrière","Alterne côté à côté, comme un patineur"],tip:"Stabilise 1 seconde sur chaque jambe avant de repartir : genou aligné avec le pied."},
+  crossJacks:{n:"Cross Jacks",cat:"cardio",cue:"Bras et jambes croisés",s:["Saute en croisant les bras devant","Croise aussi les jambes","Alterne le croisement à chaque saut"],tip:"Petits sauts rapides, sur l'avant du pied. Alterne bien le pied qui passe devant."},
+  plankJacks:{n:"Planche sautée",cat:"cardio",cue:"Écarte/resserre les pieds",s:["Position de planche sur les mains","Saute pour écarter les pieds","Ressaute pour les resserrer, gainé"],tip:"Le haut du corps ne bouge pas : seules les jambes s'écartent et se resserrent."},
+  reverseCrunch:{n:"Crunch inversé",cat:"core",cue:"Genoux vers la poitrine",s:["Allongé, genoux ramenés vers la poitrine","Décolle le bassin vers le haut","Redescends lentement, contrôlé"],tip:"Pas d'élan avec les jambes : c'est le bas du ventre qui enroule le bassin."},
+  flutterKicks:{n:"Battements de jambes",cat:"core",cue:"Petits battements",s:["Allongé, jambes tendues décollées","Petits battements verticaux alternés","Bas du dos plaqué au sol"],tip:"Mains sous les fesses si le bas du dos tire. Plus les jambes sont hautes, plus c'est facile."},
+  toeTouches:{n:"Touche-orteils",cat:"core",cue:"Mains vers les pieds",s:["Allongé, jambes tendues vers le plafond","Monte les mains toucher les orteils","Redescends les épaules, souffle"],tip:"Souffle en montant. Pas besoin de toucher les pieds : décolle surtout les omoplates."},
+  hollowHold:{n:"Position creuse",cat:"core",cue:"Corps en banane, dos plaqué",s:["Allongé, bras tendus derrière la tête","Décolle épaules et jambes","Dos plaqué, corps en banane, tiens"],tip:"Trop dur : bras le long du corps et genoux pliés. Le dos ne doit jamais se creuser."},
+  widePush:{n:"Pompes larges",cat:"upper",cue:"Mains larges, pectoraux",s:["Mains plus larges que les épaules","Descends la poitrine","Pousse — cible les pectoraux"],tip:"Doigts légèrement tournés vers l'extérieur pour protéger les épaules."},
+  shoulderTaps:{n:"Touches d'épaules",cat:"upper",cue:"Touche l'épaule opposée",s:["Position de planche sur les mains","Touche l'épaule opposée avec une main","Alterne sans balancer le bassin"],tip:"Imagine un verre d'eau posé sur ton dos : il ne doit pas se renverser."},
+  inchworm:{n:"La chenille",cat:"upper",cue:"Marche des mains",s:["Debout, penche-toi, mains au sol","Avance les mains jusqu'en planche","Ramène les pieds vers les mains, répète"],tip:"Plie les genoux autant que nécessaire pour poser les mains au sol."},
+  // --- Bas du corps (sans saut : aussi dans le mode réveil) ---
+  squat:{n:"Squats",cat:"lower",alt:"squatJumps",cue:"Descends lentement, talons au sol",s:["Pieds largeur de hanches","Descends les fesses en arrière, bras devant","Remonte en poussant dans les talons"],tip:"Genoux dans l'axe des pieds, ils ne rentrent pas vers l'intérieur. Descends en 2-3 secondes."},
+  reverseLunge:{n:"Fentes arrière",cat:"lower",cue:"Un grand pas en arrière",s:["Debout, pieds joints","Recule une jambe et plie les deux genoux","Reviens et change de jambe"],tip:"Le genou arrière frôle le sol, le genou avant reste au-dessus de la cheville."},
+  sumoSquat:{n:"Squats sumo",cat:"lower",cue:"Pieds écartés, pointes vers l'extérieur",s:["Pieds très écartés, pointes ouvertes","Descends le bassin bien droit","Remonte en serrant les fessiers"],tip:"Pousse les genoux vers l'extérieur et garde le buste droit : ça cible l'intérieur des cuisses."},
+  gluteBridge:{n:"Pont fessier",cat:"lower",cue:"Monte le bassin, serre les fessiers",s:["Allongé, genoux pliés, pieds à plat","Pousse dans les talons, monte le bassin","Serre les fessiers 1 s en haut, redescends"],tip:"En haut, épaules-hanches-genoux alignés. Ne creuse pas le dos : ce sont les fessiers qui poussent."},
+  singleLegBridge:{n:"Pont sur une jambe",cat:"lower",sides:["Jambe gauche","Jambe droite"],cue:"Une jambe tendue, change à mi-temps",s:["Allongé, un pied au sol, l'autre jambe en l'air","Pousse dans le talon, monte le bassin","Au bip, change de jambe"],tip:"Le bassin reste bien horizontal : il ne doit pas pencher du côté de la jambe levée."},
+  wallSit:{n:"Chaise contre le mur",cat:"lower",cue:"Cuisses parallèles au sol, tiens",s:["Dos contre un mur, pieds avancés","Glisse jusqu'à cuisses parallèles au sol","Tiens, genoux au-dessus des chevilles"],tip:"Trop dur : remonte un peu. Les mains restent sur le ventre, pas sur les cuisses !"},
+  calfRaises:{n:"Montées sur pointes",cat:"lower",cue:"Monte haut, redescends lentement",s:["Debout, pieds largeur de hanches","Monte sur la pointe des pieds","Redescends lentement sans poser d'un coup"],tip:"Tiens-toi à un mur pour l'équilibre. Pour corser : sur une marche, talons dans le vide."},
+  sideLunge:{n:"Fentes latérales",cat:"lower",cue:"Pas sur le côté, fesses en arrière",s:["Pieds écartés, pointes vers l'avant","Fléchis une jambe, l'autre reste tendue","Repousse et change de côté"],tip:"Le pied de la jambe fléchie reste à plat, talon au sol. Le dos reste plat."},
+  donkeyKick:{n:"Ruades arrière",cat:"lower",sides:["Jambe gauche","Jambe droite"],cue:"À quatre pattes, talon vers le plafond",s:["À quatre pattes, mains sous les épaules","Pousse un talon vers le plafond, genou plié","Au bip, change de jambe"],tip:"Ne cambre pas le dos pour monter plus haut : le mouvement s'arrête quand les fessiers sont contractés."},
   // --- Exercices doux, réservés au mode réveil (aucun saut) ---
-  stepJacks:{n:"Jacks sans saut",cat:"cardio",soft:1,alt:"jumpingJacks",cue:"Une jambe à la fois, bras en l'air",s:["Debout, bras le long du corps","Écarte une jambe sur le côté en levant les bras","Reviens, puis l'autre jambe — sans sauter"]},
-  march:{n:"Marche genoux levés",cat:"cardio",soft:1,alt:"highKnees",cue:"Marche sur place, genoux hauts",s:["Debout, buste droit","Monte un genou vers la hanche","Alterne tranquillement, bras qui accompagnent"]},
-  squat:{n:"Squats",cat:"cardio",soft:1,alt:"squatJumps",cue:"Descends lentement, talons au sol",s:["Pieds largeur de hanches","Descends les fesses en arrière, bras devant","Remonte en poussant dans les talons"]},
-  reverseLunge:{n:"Fentes arrière",cat:"cardio",soft:1,alt:"skater",cue:"Un grand pas en arrière",s:["Debout, pieds joints","Recule une jambe et plie les deux genoux","Reviens et change de jambe"]},
-  standingCrunch:{n:"Genou-coude debout",cat:"cardio",soft:1,alt:"highKnees",cue:"Coude vers le genou opposé",s:["Debout, mains derrière la tête","Monte un genou vers le coude opposé","Alterne les côtés, sans te presser"]},
-  torsoTwist:{n:"Rotations du buste",cat:"cardio",soft:1,alt:"russianTwist",cue:"Tourne le buste, bassin fixe",s:["Debout, bras tendus devant toi","Tourne le buste d'un côté puis de l'autre","Le bassin reste face à l'avant"]},
+  stepJacks:{n:"Jacks sans saut",cat:"cardio",soft:1,alt:"jumpingJacks",cue:"Une jambe à la fois, bras en l'air",s:["Debout, bras le long du corps","Écarte une jambe sur le côté en levant les bras","Reviens, puis l'autre jambe — sans sauter"],tip:"Accélère un peu pour faire monter le cardio, tout en douceur."},
+  march:{n:"Marche genoux levés",cat:"cardio",soft:1,alt:"highKnees",cue:"Marche sur place, genoux hauts",s:["Debout, buste droit","Monte un genou vers la hanche","Alterne tranquillement, bras qui accompagnent"],tip:"Respire par le nez : idéal pour réveiller le corps en douceur."},
+  standingCrunch:{n:"Genou-coude debout",cat:"cardio",soft:1,alt:"highKnees",cue:"Coude vers le genou opposé",s:["Debout, mains derrière la tête","Monte un genou vers le coude opposé","Alterne les côtés, sans te presser"],tip:"Contracte le ventre à chaque rapprochement, comme un crunch debout."},
+  torsoTwist:{n:"Rotations du buste",cat:"cardio",soft:1,alt:"russianTwist",cue:"Tourne le buste, bassin fixe",s:["Debout, bras tendus devant toi","Tourne le buste d'un côté puis de l'autre","Le bassin reste face à l'avant"],tip:"Grandis-toi à chaque rotation : ça mobilise le dos en douceur."},
 };
 // Exercices à sauts / impact, retirés en mode réveil
 const IMPACT=new Set(["jumpingJacks","highKnees","buttKicks","mountainClimbers","burpees","squatJumps","skater","crossJacks","plankJacks"]);
 
+// Briques d'objectif : chacune apporte son enchaînement de catégories.
+// Plusieurs briques => on les alterne (ex. ventre + bas : cardio, bas, abdos, bas…).
+const BRICKS=["ventre","haut","bas"];
 const POOLS={
-  ventre:{seq:["cardio","core"],warm:"jumpingJacks",end:"plank"},
-  haut:{seq:["upper","upper","core"],warm:"armCircles",end:"superman"},
-  complet:{seq:["cardio","upper","core"],warm:"jumpingJacks",end:"plank"},
+  ventre:{seq:["cardio","core"],end:"plank"},
+  haut:{seq:["upper","upper","core"],end:"superman"},
+  bas:{seq:["lower","lower","cardio"],end:"wallSit"},
+  complet:{seq:["cardio","upper","core","lower"],end:"plank"},
 };
-// Mode réveil : on garde les mêmes objectifs mais on change l'échauffement.
-const MORNING_WARM={ventre:"march",haut:"armCircles",complet:"march"};
 // En mode réveil : pas d'exercice à impact, exercices doux en plus. Sinon : pool habituel.
 const allowed=(k,morning)=>morning?!IMPACT.has(k):!EX[k].soft;
 const byCat=(cat,morning)=>Object.keys(EX).filter(k=>EX[k].cat===cat&&allowed(k,morning));
+const isComplet=b=>BRICKS.every(x=>b.includes(x));
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function buildWorkout(focus,minutes,morning){
-  const p=Object.assign({},POOLS[focus]), count=minutes; // 60s cycles => 1 exercise / min
-  if(morning) p.warm=MORNING_WARM[focus];
+const MAIN={ventre:"core",haut:"upper",bas:"lower"};
+function planSeq(bricks){
+  if(isComplet(bricks)) return POOLS.complet.seq;
+  if(bricks.length===1) return POOLS[bricks[0]].seq;
+  // 2 briques : un cardio puis la catégorie principale de chaque brique
+  return ["cardio",...BRICKS.filter(b=>bricks.includes(b)).map(b=>MAIN[b])];
+}
+function buildWorkout(bricks,minutes,morning){
+  const seq=planSeq(bricks), count=minutes; // cycles de 60 s => 1 exercice / min
+  // échauffement : cercles de bras si seul le haut du corps est choisi, sinon cardio
+  const warm=(bricks.length===1&&bricks[0]==="haut")?"armCircles":(morning?"march":"jumpingJacks");
+  const end=bricks.includes("ventre")?"plank":bricks.includes("bas")?"wallSit":"superman";
   const bags={}, idx={}; let last="";
-  // draw from a per-category shuffled bag => varied order each session, no back-to-back repeat
+  // tirage dans un sac mélangé par catégorie => ordre varié, jamais deux fois de suite le même
   const draw=(cat)=>{
-    if(!bags[cat]||idx[cat]>=bags[cat].length){ bags[cat]=shuffle(byCat(cat,morning)); idx[cat]=0; }
+    if(!bags[cat]||idx[cat]>=bags[cat].length){ bags[cat]=shuffle(byCat(cat,morning).filter(k=>k!==end)); idx[cat]=0; }
     let k=bags[cat][idx[cat]++];
     if(k===last && idx[cat]<bags[cat].length){ const nk=bags[cat][idx[cat]]; bags[cat][idx[cat]]=k; k=nk; idx[cat]++; }
     last=k; return k;
   };
-  const out=[p.warm]; last=p.warm;
-  for(let i=1;i<count-1;i++){ out.push(draw(p.seq[i%p.seq.length])); }
-  if(count>1) out.push(p.end);
+  const out=[warm]; last=warm;
+  for(let i=1;i<count-1;i++){ out.push(draw(seq[(i-1)%seq.length])); }
+  if(count>1) out.push(end);
   return out.slice(0,count);
 }
 let currentPlan=null;
+
+/* ============ CONSEILS ============ */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const TIPS={
+  general:[
+    "<b>Régularité avant intensité</b> : 3 séances courtes par semaine valent mieux qu'une grosse séance isolée.",
+    "<b>Bois un verre d'eau</b> avant de commencer, et garde une bouteille à portée de main.",
+    "<b>Respire</b> : souffle pendant l'effort (en montant, en poussant), inspire en revenant.",
+    "<b>La technique d'abord</b> : si ta forme se dégrade, ralentis ou prends la version facile.",
+    "<b>Progresse par étapes</b> : quand une séance devient facile, passe à l'intensité supérieure ou ajoute 5 minutes.",
+    "<b>Une douleur vive n'est pas normale</b> : arrête l'exercice. Les courbatures, elles, passent en 2-3 jours.",
+    "<b>Le repos fait partie du programme</b> : c'est pendant la récupération que les muscles se renforcent.",
+  ],
+  ventre:[
+    "<b>Ventre plat ≠ abdos seuls</b> : le gainage renforce, mais c'est l'alimentation et le cardio qui font fondre.",
+    "<b>Gainage</b> : vise la qualité. 20 secondes parfaitement alignées valent mieux que 45 secondes cambrées.",
+    "<b>Bas du dos plaqué</b> sur les exercices allongés : s'il se décolle, réduis l'amplitude.",
+  ],
+  haut:[
+    "<b>Pompes trop dures ?</b> Fais-les sur les genoux ou mains sur une table : tu progresseras plus vite.",
+    "<b>Épaules basses</b> : éloigne-les des oreilles sur les pompes et les dips.",
+    "<b>Alterne pousser et tirer</b> : le Superman équilibre le travail des pectoraux en renforçant le dos.",
+  ],
+  bas:[
+    "<b>Genoux dans l'axe des pieds</b> sur les squats et les fentes : ils ne doivent pas rentrer vers l'intérieur.",
+    "<b>Pousse dans les talons</b> pour remonter : tu sollicites davantage les fessiers.",
+    "<b>Les jambes, c'est le plus gros moteur du corps</b> : les travailler augmente aussi la dépense calorique.",
+    "<b>Équilibre</b> : un mur ou une chaise à proximité aide sur les fentes et les exercices sur une jambe.",
+  ],
+  morning:[
+    "<b>Au réveil</b>, articulations et muscles sont froids : commence doucement et augmente progressivement.",
+  ],
+};
+const AFTER_TIPS=[
+  "<b>Étire-toi 3-5 minutes</b> : cuisses, mollets, pectoraux et dos, 20-30 secondes par position, sans à-coups.",
+  "<b>Réhydrate-toi</b> et prends un repas avec des protéines dans les heures qui suivent.",
+  "<b>Demain</b>, choisis d'autres briques pour laisser récupérer les muscles travaillés aujourd'hui.",
+  "<b>Marche 2 minutes</b> pour faire redescendre le cœur doucement avant de t'asseoir.",
+];
+let homeTipLast='';
+function renderHomeTip(){
+  const pool=[...TIPS.general,...sel.bricks.flatMap(b=>TIPS[b]||[]),...(sel.morning?TIPS.morning:[])];
+  let t=pick(pool); for(let i=0;i<5&&t===homeTipLast&&pool.length>1;i++) t=pick(pool);
+  homeTipLast=t; $('#homeTipTxt').innerHTML=t;
+}
 
 /* ============ STATE / STORAGE ============ */
 const store={
@@ -624,14 +809,41 @@ const store={
 let mem=[];
 try{ mem=JSON.parse(localStorage.getItem('cm_sessions')||'[]'); }catch(e){ mem=[]; }
 
-let sel={focus:"ventre",dur:15,intensity:"standard",morning:false};
+let sel={bricks:["ventre"],dur:15,intensity:"standard",morning:false};
+try{ const sv=JSON.parse(localStorage.getItem('cm_bricks')||'null'); if(Array.isArray(sv)&&sv.length&&sv.every(b=>BRICKS.includes(b))) sel.bricks=sv; }catch(e){}
 const INTENS={doux:{w:30,r:30},standard:{w:40,r:20},intense:{w:45,r:15}};
 
 /* ============ SÉANCE UI ============ */
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 
+function renderBricks(){
+  const all=isComplet(sel.bricks);
+  $$('#bricks .brick').forEach(b=>{
+    const on=b.dataset.b==='complet'?all:sel.bricks.includes(b.dataset.b);
+    b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
+  });
+  $('#bricksHint').textContent=all?'Séance complète : cardio, haut, ventre et bas du corps en alternance.'
+    :sel.bricks.length>1?`${sel.bricks.length} briques combinées — les exercices sont alternés.`:'Astuce : tu peux cocher plusieurs briques.';
+  try{ localStorage.setItem('cm_bricks',JSON.stringify(sel.bricks)); }catch(e){}
+}
+let bricksBeforeComplet=null;
+$('#bricks').addEventListener('click',e=>{
+  const b=e.target.closest('.brick'); if(!b) return;
+  const k=b.dataset.b;
+  if(k==='complet'){
+    if(isComplet(sel.bricks)){ sel.bricks=bricksBeforeComplet&&bricksBeforeComplet.length<3?bricksBeforeComplet:['ventre']; bricksBeforeComplet=null; }
+    else { bricksBeforeComplet=sel.bricks.slice(); sel.bricks=BRICKS.slice(); }
+  }else{
+    const has=sel.bricks.includes(k);
+    if(has&&sel.bricks.length===1){ b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); return; } // au moins une brique
+    sel.bricks=has?sel.bricks.filter(x=>x!==k):BRICKS.filter(x=>x===k||sel.bricks.includes(x));
+    bricksBeforeComplet=null;
+  }
+  renderBricks(); renderPreview(); renderHomeTip();
+});
+
 function renderPreview(){
-  currentPlan=buildWorkout(sel.focus,sel.dur,sel.morning);
+  currentPlan=buildWorkout(sel.bricks,sel.dur,sel.morning);
   $('#pvTitle').textContent=sel.dur+' min'+(sel.morning?' ☀️':'');
   const iv=INTENS[sel.intensity];
   $('#pvSub').textContent=`${currentPlan.length} exercices · ${iv.w}s effort / ${iv.r}s repos`+(sel.morning?' · sans sauts':'');
@@ -649,11 +861,10 @@ $('#morningBtn').addEventListener('click',()=>{
   const b=$('#morningBtn'); b.classList.toggle('on',sel.morning); b.setAttribute('aria-pressed',sel.morning);
   if(sel.morning){ intensBeforeMorning=sel.intensity; setIntensity('doux'); }
   else if(intensBeforeMorning){ setIntensity(intensBeforeMorning); intensBeforeMorning=null; }
-  renderPreview();
+  renderPreview(); renderHomeTip();
 });
+$('#homeTip').addEventListener('click',()=>{ renderHomeTip(); const h=$('#homeTip'); h.classList.remove('pulse'); void h.offsetWidth; h.classList.add('pulse'); });
 $('#pvShuffle').addEventListener('click',()=>{ renderPreview(); $('#pvList').classList.remove('pulse'); void $('#pvList').offsetWidth; $('#pvList').classList.add('pulse'); });
-$('#focusSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  $$('#focusSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');sel.focus=b.dataset.focus;renderPreview();});
 $('#durChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   $$('#durChips button').forEach(x=>x.classList.remove('on'));b.classList.add('on');sel.dur=+b.dataset.dur;renderPreview();});
 $('#intensSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -693,7 +904,7 @@ $('#rnRing').style.strokeDasharray=RING;
 async function startWorkout(){
   try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended')AC.resume(); }catch(e){}
   try{ if('wakeLock' in navigator) wakeLock=await navigator.wakeLock.request('screen'); }catch(e){}
-  const seq=(currentPlan&&currentPlan.length===sel.dur)?currentPlan:buildWorkout(sel.focus,sel.dur,sel.morning);
+  const seq=(currentPlan&&currentPlan.length===sel.dur)?currentPlan:buildWorkout(sel.bricks,sel.dur,sel.morning);
   const iv=INTENS[sel.intensity];
   W={seq,iv,idx:0,phase:'prep',t:5,prep:5,paused:false,total:seq.length,morning:sel.morning};
   $('#rnActive').classList.remove('hidden'); $('#rnDone').classList.add('hidden');
@@ -713,16 +924,20 @@ function updateDots(){
 }
 function applyPhase(){
   const r=$('#runner');
+  $('#rnFlash').classList.remove('show');
   const working=W.phase==='work';
   r.classList.toggle('work',working);
   r.classList.toggle('rest',!working); // prep + rest use the cool colour
   if(working){
     const key=W.seq[W.idx], ex=EX[key];
+    W.side=0;
     $('#rnPhase').textContent='Effort';
     $('#rnName').textContent=ex.n;
-    $('#rnCue').textContent=ex.cue;
-    showVisual(key,true);
+    $('#rnCue').textContent=ex.sides?'Au bip, change de côté':ex.cue;
+    showVisual(key,true,false);
+    renderSide(ex);
     $('#rnSteps').innerHTML=''; // écran d'effort épuré
+    renderTip(ex,true);
     $('#rnRound').textContent=`${W.idx+1} / ${W.total}`;
     const nx=W.seq[W.idx+1];
     $('#rnNext').innerHTML=nx?`Ensuite&nbsp;: <b>${EX[nx].n}</b>`:'Dernier exercice 🔥';
@@ -734,13 +949,15 @@ function applyPhase(){
       const ex=EX[upKey];
       $('#rnName').textContent=ex.n;
       $('#rnCue').textContent=ex.cue;
-      showVisual(upKey,false);
+      showVisual(upKey,false,false);
+      $('#rnSide').innerHTML=ex.sides?`<span class="side-badge">↔ ${ex.sides[0]} puis ${ex.sides[1].toLowerCase()}</span>`:'';
       renderSteps(upKey);
+      renderTip(ex,false);
       $('#rnRound').textContent=prep?'Prêt ?':'À suivre';
       $('#rnNext').innerHTML=prep?'Ça démarre !':'Récupère puis enchaîne 👇';
     }else{
       $('#rnName').textContent='Repos';$('#rnCue').textContent='Dernier effort passé';
-      showVisual(null);$('#rnSteps').innerHTML='';
+      showVisual(null);$('#rnSteps').innerHTML='';$('#rnSide').innerHTML='';$('#rnTip').innerHTML='';
       $('#rnRound').textContent='Récupération';$('#rnNext').innerHTML='';
     }
   }
@@ -749,26 +966,49 @@ function applyPhase(){
 }
 // Animation 3D de l'exercice (zone travaillée colorée), dessin 2D si la 3D n'est pas dispo.
 let shown3d=null;
-function showVisual(key,working){
-  const el=$('#rnSvg'), col=working?0xFF5A3C:0x33D6C4;
+function showVisual(key,working,mirror){
+  const el=$('#rnSvg'), col=working?0xFF5A3C:0x33D6C4, id=key+(mirror?'|m':'');
   const X=window.Ex3D;
   if(key&&X&&X.ok&&X.has(key)){
-    if(shown3d===key&&el.querySelector('canvas')){ X.setColor(col); return; }
-    if(X.show(el,key,col)){ shown3d=key; X.pause(W&&W.paused); return; }
+    if(shown3d===id&&el.querySelector('canvas')){ X.setColor(col); return; }
+    if(X.show(el,key,col,mirror)){ shown3d=id; X.pause(W&&W.paused); return; }
   }
   if(X&&X.ok) X.stop();
   shown3d=null;
   el.innerHTML=key?(DIAG[key]||DIAG[EX[key].alt]||''):'';
+  const sv=el.querySelector('svg'); if(sv) sv.style.transform=mirror?'scaleX(-1)':'';
+}
+function renderTip(ex,working){
+  $('#rnTip').innerHTML=ex&&ex.tip?`<div class="tip rn-tip${working?' slim':''}"><span class="ti">💡</span><span>${ex.tip}</span></div>`:'';
+}
+// Exercices « un côté » : badge avec le côté en cours (2 points = 2 côtés)
+function renderSide(ex){
+  $('#rnSide').innerHTML=ex.sides?`<span class="side-badge"><i><span class="${W.side===0?'on':''}"></span><span class="${W.side===1?'on':''}"></span></i>${ex.sides[W.side]}</span>`:'';
+}
+const half=()=>Math.floor(W.iv.w/2); // 2e côté ; le 1er a le reste (ex. 45 s => 23 + 22)
+const curSides=()=>W&&W.phase==='work'&&EX[W.seq[W.idx]].sides;
+function switchSide(){
+  const key=W.seq[W.idx], ex=EX[key];
+  W.side=1;
+  beep(660,0.1,0.25); setTimeout(()=>beep(990,0.18,0.28),140); vibrate([60,50,60]);
+  showVisual(key,true,true);
+  renderSide(ex);
+  const f=$('#rnFlash'); f.innerHTML=`<div>Change de côté !<small>${ex.sides[1]}</small></div>`;
+  f.classList.remove('show'); void f.offsetWidth; f.classList.add('show');
 }
 function renderSteps(key){
   const s=EX[key]&&EX[key].s;
   $('#rnSteps').innerHTML=s?s.map((t,i)=>`<div class="step"><span>${i+1}</span><em>${t}</em></div>`).join(''):'';
 }
+// temps affiché : pour un exercice « un côté », le décompte repart pour chaque côté
+function shownTime(){
+  if(curSides()){ const h=half(); return W.side===0?{t:W.t-h,d:W.iv.w-h}:{t:W.t,d:h}; }
+  return {t:W.t,d:W.phase==='work'?W.iv.w:(W.phase==='prep'?W.prep:W.iv.r)};
+}
 function updateRing(){
-  const dur=W.phase==='work'?W.iv.w:(W.phase==='prep'?W.prep:W.iv.r);
-  const frac=W.t/dur;
-  $('#rnRing').style.strokeDashoffset=RING*(1-frac);
-  $('#rnCount').textContent=W.t;
+  const {t,d}=shownTime();
+  $('#rnRing').style.strokeDashoffset=RING*(1-t/d);
+  $('#rnCount').textContent=t;
 }
 let loopId=null;
 function tickLoop(){
@@ -776,7 +1016,9 @@ function tickLoop(){
   loopId=setInterval(()=>{
     if(!W||W.paused)return;
     W.t--;
-    if(W.t<=3&&W.t>0) beep(700,0.08,0.18);
+    if(curSides()&&W.side===0&&W.t<=half()){ W.t=half(); switchSide(); updateRing(); return; }
+    const st=shownTime().t;
+    if(st<=3&&st>0) beep(700,0.08,0.18);
     updateRing();
     if(W.t<=0) nextPhase();
   },1000);
@@ -801,7 +1043,8 @@ $('#rnPause').addEventListener('click',()=>{
   $('#rnPause').querySelector('span').textContent=W.paused?'Reprendre':'Pause';
   if(window.Ex3D&&Ex3D.ok) Ex3D.pause(W.paused);
 });
-$('#rnSkip').addEventListener('click',()=>{ if(!W)return; W.t=1; });
+// « Passer » sur un exercice à deux côtés : passe d'abord au 2e côté
+$('#rnSkip').addEventListener('click',()=>{ if(!W)return; W.t=(curSides()&&W.side===0)?half()+1:1; });
 $('#rnQuit').addEventListener('click',()=>{ if(confirm('Quitter la séance ? Elle ne sera pas enregistrée.')) closeRunner(false); });
 
 function finishWorkout(){
@@ -809,21 +1052,23 @@ function finishWorkout(){
   beep(1046,0.5,0.3); vibrate([80,60,80,60,180]);
   // log session
   const today=new Date();
-  const rec={date:fmtDate(today),ts:today.getTime(),minutes:W.total,focus:sel.focus,intensity:sel.intensity,ex:W.total,morning:!!W.morning};
+  const rec={date:fmtDate(today),ts:today.getTime(),minutes:W.total,focus:isComplet(sel.bricks)?'complet':sel.bricks.join('+'),intensity:sel.intensity,ex:W.total,morning:!!W.morning};
   const arr=store.get(); arr.push(rec); store.set(arr);
   const streak=calcStreak(arr);
   $('#doneMin').textContent=W.total;
   $('#doneEx').textContent=W.total;
   $('#doneStreak').textContent=streak;
   if(window.Ex3D&&Ex3D.ok) Ex3D.stop();
-  $('#doneSub').textContent=`${focusLabel(sel.focus)} · ${labelInt(sel.intensity)}`+(W.morning?' · Réveil ☀️':'');
+  $('#rnFlash').classList.remove('show');
+  $('#doneSub').textContent=`${focusLabel(isComplet(sel.bricks)?'complet':sel.bricks.join('+'))} · ${labelInt(sel.intensity)}`+(W.morning?' · Réveil ☀️':'');
+  $('#doneTip').innerHTML=`<span class="ti">🧘</span><span>${pick(AFTER_TIPS)}</span>`;
   $('#rnActive').classList.add('hidden');
   $('#rnDone').classList.remove('hidden');
 }
 function closeRunner(){
   clearInterval(loopId); W=null;
   if(window.Ex3D&&Ex3D.ok) Ex3D.stop();
-  shown3d=null; $('#rnSvg').innerHTML='';
+  shown3d=null; $('#rnSvg').innerHTML=''; $('#rnFlash').classList.remove('show');
   $('#rnPause').querySelector('span').textContent='Pause';
   $('#runner').classList.remove('show','work','rest');
   try{ wakeLock&&wakeLock.release&&wakeLock.release(); wakeLock=null; }catch(e){}
@@ -834,7 +1079,8 @@ $('#startBtn').addEventListener('click',startWorkout);
 
 /* ============ SUIVI / STATS ============ */
 function fmtDate(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-function focusLabel(f){ return {ventre:'Ventre',haut:'Haut du corps',complet:'Complet'}[f]||f; }
+const FOCUS_LABEL={ventre:'Ventre',haut:'Haut du corps',bas:'Bas du corps',complet:'Complet'};
+function focusLabel(f){ return String(f).split('+').map(x=>FOCUS_LABEL[x]||x).join(' + '); }
 function labelInt(i){ return {doux:'Doux',standard:'Standard',intense:'Intense'}[i]||i; }
 function startOfWeek(d){ const x=new Date(d); const day=(x.getDay()+6)%7; x.setHours(0,0,0,0); x.setDate(x.getDate()-day); return x; }
 
@@ -931,7 +1177,9 @@ function renderLog(arr){
 }
 
 /* ============ INIT ============ */
+renderBricks();
 renderPreview();
+renderHomeTip();
 
 /* PWA-ish install manifest via blob (name/icon for "Add to home screen") */
 try{

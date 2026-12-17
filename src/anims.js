@@ -8,7 +8,9 @@
 //   a = pointe du pied (le pied reste à plat par défaut).
 // Options d'un exercice : view {az, el, zoom}, hl (zone colorée), cycle (s),
 //   level {a, b, dy, axis} (deux appuis au sol ensemble), anchor (appui fixe),
-//   pin (mains fixées), bench (chaise/banc sous les mains), contacts (appuis au sol), linear.
+//   pin (mains fixées), bench (chaise/banc sous les mains), wall (mur derrière le dos),
+//   contacts (appuis au sol), linear.
+// Exercices « un côté » : la page joue l'animation telle quelle puis en miroir (voir M).
 export const DEFAULT_POSE = {
   x: 0, z: 0, lift: 0, rx: 0, ry: 0, rz: 0, sf: 0, st: 0, ss: 0, nk: 0,
   lsf: 0, lsa: 8, lsh: 0, lst: 0, le: 10, rsf: 0, rsa: 8, rsh: 0, rst: 0, re: 10,
@@ -16,7 +18,7 @@ export const DEFAULT_POSE = {
 };
 
 // échange gauche/droite d'une pose (x, rotations et inclinaisons inversées)
-const M = p => {
+export const M = p => {
   const o = {};
   for (const k in p) {
     if (k[0] === 'l' && k.length > 1 && k !== 'lift') o['r' + k.slice(1)] = p[k];
@@ -37,6 +39,7 @@ const TEMPLES = { lsa: 125, rsa: 125, lst: 80, rst: 80, le: 150, re: 150, lsf: 1
 const SUPINE = { rx: -90 };
 const PRONE = { rx: 90, lsf: 90, rsf: 90, lsa: 6, rsa: 6, le: 0, re: 0 };
 const PLANK_LV = { a: 'hand', b: 'toe' };
+const LOWER = ['legs', 'hips'];
 
 const jjClosed = { lsa: 12, rsa: 12 };
 const jjAir = { lsa: 95, rsa: 95, lha: 10, rha: 10, lift: 0.1, la: 25, ra: 25 };
@@ -80,6 +83,16 @@ const dipDn = { lsf: -75, rsf: -75, le: 85, re: 85, lsa: 8, rsa: 8, lhf: 70, rhf
 const pike = { rx: 135, lhf: 95, rhf: 95, lsf: 178, rsf: 178, le: 0, re: 0 };
 const fold = { sf: 115, lsf: 165, rsf: 165, le: 0, re: 0 };
 
+// bas du corps
+const sumoDown = { lha: 30, rha: 30, lhf: 78, rhf: 78, lk: 100, rk: 100, sf: 16, lsf: 55, rsf: 55, le: 105, re: 105, lsh: 32, rsh: 32 };
+const sumoUp = { lha: 26, rha: 26, lk: 4, rk: 4, lsf: 55, rsf: 55, le: 105, re: 105, lsh: 32, rsh: 32 };
+const bridgeDn = W(SUPINE, { lhf: 55, rhf: 55, lk: 110, rk: 110, lha: 6, rha: 6, lsf: -8, rsf: -8, lsa: 14, rsa: 14 });
+const bridgeUp = W(SUPINE, { rx: -134, lhf: 2, rhf: 2, lk: 118, rk: 118, lha: 6, rha: 6, nk: 22, lsf: -8, rsf: -8, lsa: 14, rsa: 14 });
+const sideL = { x: 0.22, lha: 36, lhf: 72, lk: 105, rha: 30, rk: 2, sf: 28, ss: -6, lsf: 70, rsf: 70, le: 95, re: 95, lsh: 30, rsh: 30, ra: -10 };
+const quad = W(PRONE, { lhf: 90, rhf: 90, lk: 90, rk: 90, la: 40, ra: 40, lha: 4, rha: 4 });
+const kick = W(quad, { lhf: -18, lk: 80, la: 0 });
+const wall = { lhf: 90, rhf: 90, lk: 90, rk: 90, lha: 6, rha: 6, lsf: 18, rsf: 18, le: 60, re: 60, lsa: 12, rsa: 12 };
+
 export const ANIMS = {
   // ---------- cardio ----------
   jumpingJacks: { keys: [jjClosed, jjAir, jjOpen, jjAir], cycle: 1.0, view: FRONT, hl: 'legs' },
@@ -113,13 +126,33 @@ export const ANIMS = {
     cycle: 2.6, view: FRONT, hl: 'legs',
   },
   march: { keys: [march, marchMid, M(march), marchMid], cycle: 1.6, view: FRONT, hl: 'legs' },
-  squat: { keys: [{ lha: 12, rha: 12 }, W(squatDown, { lsf: 85, rsf: 85 })], cycle: 2.6, view: FRONT, hl: 'legs' },
-  reverseLunge: { keys: [{}, lunge, {}, M(lunge)], cycle: 3.6, view: { az: 60, el: 10 }, hl: 'legs' },
   standingCrunch: { keys: [W(TEMPLES), sCrunch, W(TEMPLES), M(sCrunch)], cycle: 2.2, view: FRONT, hl: 'core' },
   torsoTwist: {
     keys: [{ st: 45, lsf: 90, rsf: 90, le: 0, re: 0, lsh: 28, rsh: 28, lha: 10, rha: 10 },
       { st: -45, lsf: 90, rsf: 90, le: 0, re: 0, lsh: 28, rsh: 28, lha: 10, rha: 10 }],
     cycle: 2.2, view: { az: 20, el: 32 }, hl: 'core',
+  },
+  // ---------- bas du corps ----------
+  squat: { keys: [{ lha: 12, rha: 12 }, W(squatDown, { lsf: 85, rsf: 85 })], cycle: 2.8, view: { az: 40, el: 10 }, hl: LOWER },
+  reverseLunge: { keys: [{}, lunge, {}, M(lunge)], cycle: 3.6, view: { az: 60, el: 10 }, hl: LOWER },
+  sumoSquat: { keys: [sumoUp, sumoDown], cycle: 2.8, view: { az: 18, el: 10 }, hl: LOWER },
+  gluteBridge: {
+    keys: [bridgeDn, bridgeUp, W(bridgeUp, { rx: -136 }), bridgeDn], cycle: 3.0, view: BACK_SIDE, hl: LOWER,
+    level: { a: 'chest', b: 'heel' }, anchor: 'heel',
+  },
+  singleLegBridge: {
+    keys: [W(bridgeDn, { rhf: 75, rk: 15 }), W(bridgeUp, { rhf: 2, rk: 2 })], cycle: 2.6, view: BACK_SIDE, hl: LOWER,
+    level: { a: 'chest', b: 'lheel' }, anchor: 'lheel',
+  },
+  wallSit: { keys: [wall, W(wall, { nk: -4, le: 66, re: 66 })], cycle: 3.2, view: { az: 70, el: 12 }, hl: LOWER, wall: true },
+  calfRaises: {
+    keys: [{ lha: 5, rha: 5, lsa: 14, rsa: 14 }, { lha: 5, rha: 5, lsa: 14, rsa: 14, la: 50, ra: 50 }],
+    cycle: 1.8, view: { az: 80, el: 6, zoom: 0.95 }, hl: 'legs',
+  },
+  sideLunge: { keys: [sumoUp, sideL, sumoUp, M(sideL)], cycle: 4.0, view: { az: 10, el: 12 }, hl: LOWER },
+  donkeyKick: {
+    keys: [quad, kick], cycle: 1.6, view: { az: 75, el: 16 }, hl: LOWER,
+    level: { a: 'hand', b: 'knee' }, anchor: 'hand',
   },
   // ---------- abdos / gainage ----------
   crunch: { keys: [crunchBase, W(crunchBase, { sf: 38, nk: 12 })], cycle: 1.8, view: BACK_SIDE, hl: 'core' },
